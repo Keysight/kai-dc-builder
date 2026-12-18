@@ -18,7 +18,7 @@ To start the controller, use
 
 ```bash
 docker run --rm -d \
-    --name ${DSE_DOCKER_NAME} \
+    --name ${DOCKER_NAME} \
     -p ${WEBUI}:443 \
     -p ${GRPC}:50001 \
     -v ${STORAGE}:/var/lib/dse \
@@ -36,11 +36,11 @@ docker run --rm -d \
 To display logs
 
 ```bash
-docker logs -f "${DSE_DOCKER_NAME}"
+docker logs -f "${DOCKER_NAME}"
 ```
 
 ## Stopping
 
 ```bash
-docker stop "${DSE_DOCKER_NAME}"
+docker stop "${DOCKER_NAME}"
 ```

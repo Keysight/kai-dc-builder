@@ -1,6 +1,6 @@
 SHELL = /bin/bash
 
-include aidc/.env
+-include aidc/.env
 
 ###############################
 # Downloads
@@ -34,14 +34,15 @@ url:
 	@echo "DFE WAF Package   :  $(DFE_WAF_URL)"
 	@echo "DFE RPM Package   :  $(DFE_RPM_URL)"
 	@echo "DFE Debian Package:  $(DFE_DEB_URL)"
-	@echo "DFE Ubuntu Package:  $(DFE_UBN_URL)"
 #	@echo "Demo TGZ Archive: $(DEMO_TGZ_URL)"
 	@echo "DSE Models Module: $(DSE_MODELS_URL)"
 	@echo "DSE Client Module: $(DSE_CLIENT_URL)"
 	@echo "Chakra Module:     $(CHAKRA_URL)"
 
+# Downloads from download.keysight.com need a signed link from the product page
+# (Keysight login). `make pull` works only against a mirror that serves the files directly.
 .PHONY: pull
-pull: pull-echo pull-dse-tgz-n pull-dfe-waf-n pull-dfe-rpm-n pull-dfe-deb-n pull-dfe-ubn-n #pull-demo-tgz-n
+pull: pull-echo pull-dse-tgz-n pull-dfe-waf-n pull-dfe-rpm-n pull-dfe-deb-n #pull-demo-tgz-n
 
 pull-echo:
 	@echo "Downloading into $(CURDIR)/downloads:"
@@ -50,7 +51,7 @@ pull-dse-tgz: pull-echo pull-dse-tgz-n
 pull-dse-tgz-n:
 	@mkdir -p downloads && cd downloads \
 	&& echo -n "  - DSE TGZ $(DSE_TGZ_FILE) ... " \
-	&& curl -kfsSL -O $(DSE_TGZ_FILE) \
+	&& curl -kfsSL -O $(DSE_TGZ_URL) \
 	&& echo "complete."
 
 pull-dfe-waf: pull-echo pull-dfe-waf-n
@@ -88,7 +89,6 @@ pull-dfe-ubn-n:
 #	&& curl -kfsSL -O $(DEMO_TGZ_URL) \
 #	&& echo "complete."
 
-pull: pull-modules
 pull-modules:
 	@echo "Downloading modules for automation into $(STORAGE)/notebooks/modules ..."
 	@./bin/pull-modules.sh https://localhost:$(WEBUI) $(STORAGE)/notebooks/modules
@@ -145,7 +145,7 @@ copy-notebooks:
 	sudo cp -f notebooks/*.ipynb $(STORAGE)/notebooks
 	sudo chgrp -R 100 $(STORAGE)/notebooks
 	sudo chmod -R g+w $(STORAGE)/notebooks
-	@echo "Copy complete."SHELL = /bin/bash
+	@echo "Copy complete."
 
 # Clean up
 
