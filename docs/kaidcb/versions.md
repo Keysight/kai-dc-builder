@@ -2,6 +2,11 @@
 
 Software and release notes for every release are on the [KAI Data Center Builder download page][downloads]. Downloads need a Keysight login.
 
+### 2.22 August 2026 Release
+* [`2.22.8`][downloads] – DSE 2.22.8-4, DFE 2.26.0-53
+* Requires IxOS 26.5.2601.26 and IxNetwork Web 26.5.2655.79 (AresONE-M/S), or KCOS 26.5.151 and IxNetwork Web Helm chart 26.5.1135 (AresONE 1600GE); License Server 4.4.0-305
+* Deployment kit: `aidc/env.2.22.8`, a single DSE container. The optional Ingress Controller 1.2.9 from the download page is not part of this kit.
+
 ### 2.11 April 2026 Release
 * [`2.11.3`][downloads] – DSE 2.11.3-5, DFE 2.13.1-14
 * Requires IxOS 26.1.2611.19 and IxNetwork Web 26.1.2650.133 with AresONE hardware; License Server 4.4.0-305

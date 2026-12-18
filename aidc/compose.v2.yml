@@ -1,5 +1,5 @@
-# KAI Data Center Builder 2.2 - 2.11
-# Docker Compose - single DSE container, for env.2.2.5 and env.2.11.3
+# KAI Data Center Builder 2.2 - 2.22
+# Docker Compose - single DSE container, for env.2.2.5 to env.2.22.8
 #   docker compose -f compose.v2.yml up -d
 
 services:
