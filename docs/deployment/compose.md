@@ -20,6 +20,10 @@ To start the controller, use
 docker compose up -d
 ```
 
+From release 26.2, `compose.yml` starts two containers: the DSE Controller and the Ingress Controller in front of it. Load both images first (see [Controller Installation](controller.md)). The Ingress Controller serves the web UI and gRPC over TLS on the `WEBUI` port (443). The DSE Controller also publishes its insecure gRPC port on `GRPC` (50001), for clients that fall back from TLS and for the OTG API. You need Docker Compose 2.17 or later.
+
+To run a release before 26.2 (`env.2.2.5` to `env.2.22.8`), use the single-container file `compose.v2.yml`, for example `docker compose -f compose.v2.yml up -d`.
+
 To display logs, use
 
 ```bash
@@ -33,6 +37,19 @@ To stop the controller, use
 ```bash
 docker compose down
 ```
+
+## IxNetwork off chassis
+
+Trials with 32 or more ranks need IxNetwork installed off chassis. To use it, uncomment and set the IP address of the IxNetwork API server in `.env`, and the REST port if it is not 11009:
+
+```bash
+IXNETWORK_API_SERVER=<ipaddress>
+IXNETWORK_REST_PORT=11009
+```
+
+Then start the controller as usual with `docker compose up -d`. `compose.yml` passes them to the DSE container as `IXNETWORK_API_SERVER` and `restport`. When `IXNETWORK_API_SERVER` is empty, DSE uses the IxNetwork on the chassis.
+
+With `docker run`, add `-e IXNETWORK_API_SERVER=<ipaddress> -e restport=11009` before the image name.
 
 ## Multiple environment files
 
