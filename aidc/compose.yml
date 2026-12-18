@@ -1,14 +1,48 @@
-# KAI Data Center Builder 2.22
-# Release Date 2026-08-31
-# Docker Compose - Default File
+# KAI Data Center Builder 26.2 (DSE 2.28)
+# Release Date 2026-10-31
+# Docker Compose - Default File: DSE controller behind the Ingress Controller
+# Requires Docker Compose 2.17 or later. For releases before 26.2 use compose.v2.yml.
 
 services:
   dse:
     image: ${DSE_DOCKER_IMAGE}
     command: --accept_eula --server_name ${SERVER_NAME} --user_name ${USER} --db_name ${DB_NAME} ${DATA_URL} ${LICENSE_SERVERS} ${FEATURES} ${PLUGINS}
     ports:
-      - ${WEBUI}:443
+      # Insecure gRPC, for clients that fall back from TLS and for the OTG API, which is not behind the ingress
       - ${GRPC}:50001
+    environment:
+      # IxNetwork installed off chassis; empty means IxNetwork on the chassis
+      - IXNETWORK_API_SERVER=${IXNETWORK_API_SERVER:-}
+      - restport=${IXNETWORK_REST_PORT:-11009}
+    networks:
+      default:
+        # Host name used by the default routes built into the Ingress Controller image
+        aliases:
+          - dse-server
     restart: always
     volumes:
         - ${STORAGE}:/var/lib/dse
+    healthcheck:
+      test: ["CMD-SHELL", "timeout 2 bash -c 'echo > /dev/tcp/localhost/50001 && echo > /dev/tcp/localhost/49999 && echo > /dev/tcp/localhost/443' || exit 1"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+      start_period: 300s
+
+  ingress:
+    image: ${INGRESS_DOCKER_IMAGE:?INGRESS_DOCKER_IMAGE is not set; for releases before 26.2 use compose.v2.yml}
+    ports:
+      # UI and gRPC (TLS) on one port
+      - ${WEBUI}:443
+    depends_on:
+      dse:
+        condition: service_healthy
+        # Restart the ingress when dse is recreated, so nginx resolves its new address
+        restart: true
+    restart: always
+    healthcheck:
+      test: ["CMD", "curl", "-kfsS", "https://localhost/ingress-health"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+      start_period: 10s

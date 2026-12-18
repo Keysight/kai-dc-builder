@@ -25,4 +25,10 @@
     docker load -i <path_to_dse_controller_image>.tar.gz
     ```
 
+3. From release 26.2, also download "KAI Distributed System Experiments (DSE) Ingress Controller – Docker" for the same release (`INGRESSVER` in the environment file) and load it the same way. Docker Compose starts it together with the DSE Controller:
+
+    ```bash
+    docker load -i keysight_dse_ingress_<version>.tar.gz
+    ```
+
 

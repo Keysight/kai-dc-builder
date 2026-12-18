@@ -7,6 +7,7 @@ SHELL = /bin/bash
 ###############################
 
 DSE_TGZ_URL = $(DOWNLOAD_PATH)/$(DSE_TGZ_FILE)
+INGRESS_TGZ_URL = $(DOWNLOAD_PATH)/$(INGRESS_TGZ_FILE)
 DFE_WAF_URL = $(DOWNLOAD_PATH)/$(DFE_WAF_FILE)
 DFE_RPM_URL = $(DOWNLOAD_PATH)/$(DFE_RPM_FILE)
 DFE_DEB_URL = $(DOWNLOAD_PATH)/$(DFE_DEB_FILE)
@@ -31,6 +32,9 @@ CHAKRA_URL     = $(WHL_PATH)/$(CHAKRA_FILE)
 .PHONY: url
 url:
 	@echo "DSE TGZ Package   :  $(DSE_TGZ_URL)"
+ifneq ($(INGRESS_TGZ_FILE),)
+	@echo "Ingress TGZ Package: $(INGRESS_TGZ_URL)"
+endif
 	@echo "DFE WAF Package   :  $(DFE_WAF_URL)"
 	@echo "DFE RPM Package   :  $(DFE_RPM_URL)"
 	@echo "DFE Debian Package:  $(DFE_DEB_URL)"
@@ -42,7 +46,7 @@ url:
 # Downloads from download.keysight.com need a signed link from the product page
 # (Keysight login). `make pull` works only against a mirror that serves the files directly.
 .PHONY: pull
-pull: pull-echo pull-dse-tgz-n pull-dfe-waf-n pull-dfe-rpm-n pull-dfe-deb-n #pull-demo-tgz-n
+pull: pull-echo pull-dse-tgz-n $(if $(INGRESS_TGZ_FILE),pull-ingress-tgz-n) pull-dfe-waf-n pull-dfe-rpm-n pull-dfe-deb-n #pull-demo-tgz-n
 
 pull-echo:
 	@echo "Downloading into $(CURDIR)/downloads:"
@@ -52,6 +56,13 @@ pull-dse-tgz-n:
 	@mkdir -p downloads && cd downloads \
 	&& echo -n "  - DSE TGZ $(DSE_TGZ_FILE) ... " \
 	&& curl -kfsSL -O $(DSE_TGZ_URL) \
+	&& echo "complete."
+
+pull-ingress-tgz: pull-echo pull-ingress-tgz-n
+pull-ingress-tgz-n:
+	@mkdir -p downloads && cd downloads \
+	&& echo -n "  - Ingress TGZ $(INGRESS_TGZ_FILE) ... " \
+	&& curl -kfsSL -O $(INGRESS_TGZ_URL) \
 	&& echo "complete."
 
 pull-dfe-waf: pull-echo pull-dfe-waf-n
@@ -97,12 +108,17 @@ pull-modules:
 # Installation
 ###############################
 
-.PHONY: install-dse-tgz install-dfe-rpm install-dfe-deb install-dfe-ubn
+.PHONY: install-dse-tgz install-ingress-tgz install-dfe-rpm install-dfe-deb install-dfe-ubn
 
 install-dse-tgz:
 	@echo "Importing DSE Docker image..."
 	@docker load -i downloads/$(DSE_TGZ_FILE)
 	@echo "DSE TGZ package installed successfully."
+
+install-ingress-tgz:
+	@echo "Importing Ingress Controller Docker image..."
+	@docker load -i downloads/$(INGRESS_TGZ_FILE)
+	@echo "Ingress TGZ package installed successfully."
 
 install-dfe-rpm:
 	@echo "Installing DFE RPM package..."
