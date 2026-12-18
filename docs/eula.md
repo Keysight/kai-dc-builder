@@ -10,4 +10,4 @@ The End User License Agreements/Services Terms and Conditions can be found at [w
 
 ## Copyright notice
 
-© Copyright Keysight Technologies, Inc. 2023, 2024, 2025.
+© Copyright Keysight Technologies, Inc. 2023, 2024, 2025, 2026.

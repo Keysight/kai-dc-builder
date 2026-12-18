@@ -1,0 +1,14 @@
+# KAI Data Center Builder 2.2 - 2.11
+# Docker Compose - single DSE container, for env.2.2.5 and env.2.11.3
+#   docker compose -f compose.v2.yml up -d
+
+services:
+  dse:
+    image: ${DSE_DOCKER_IMAGE}
+    command: --accept_eula --server_name ${SERVER_NAME} --user_name ${USER} --db_name ${DB_NAME} ${DATA_URL} ${LICENSE_SERVERS} ${FEATURES} ${PLUGINS}
+    ports:
+      - ${WEBUI}:443
+      - ${GRPC}:50001
+    restart: always
+    volumes:
+        - ${STORAGE}:/var/lib/dse
