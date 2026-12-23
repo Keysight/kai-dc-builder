@@ -1,5 +1,5 @@
-# KAI Data Center Builder 2.28
-# Release Date 2026-10-31
+# KAI Data Center Builder 27.0 (DSE 2.35)
+# Release Date 2026-12
 # Docker Compose - Jupyter Notebook
 
 services:

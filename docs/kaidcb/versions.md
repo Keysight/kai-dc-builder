@@ -2,6 +2,12 @@
 
 Software and release notes for every release are on the [KAI Data Center Builder download page][downloads]. Downloads need a Keysight login.
 
+### 27.0 December 2026 Release
+* [`27.0`][downloads] – DSE 2.35.31-1, DFE 2.39.4-43
+* Requires IxOS 27.0.2701.16 and IxNetwork Web 27.0.2712.30 (AresONE-M/S), or KCOS 27.0.161 and IxNetwork Web Helm chart 27.0.1350 (AresONE 1600GE); License Server 4.4.0-305
+* Trials with more than 32 ranks need IxNetwork installed off chassis; see the release notes on the download page
+* Deployment kit: `aidc/env.2.35.31` (named after the DSE version), DSE container behind the Ingress Controller 1.2.23 (started by default). Download "KAI Distributed System Experiments (DSE) Ingress Controller - Docker" from the download page and load it with `docker load -i`.
+
 ### 26.2 October 2026 Release
 * [`26.2`][downloads] – DSE 2.28.27-3, DFE 2.37.0-7
 * Requires IxOS 26.6.1000.15 and IxNetwork Web 26.6.2680.79 (AresONE-M/S), or KCOS 26.6.97 and IxNetwork Web Helm chart 26.6.1135 (AresONE 1600GE); License Server 4.4.0-305
