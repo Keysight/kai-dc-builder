@@ -1,5 +1,5 @@
-# KAI Data Center Builder 26.2 (DSE 2.28)
-# Release Date 2026-10-31
+# KAI Data Center Builder 27.0 (DSE 2.35)
+# Release Date 2026-12
 # Docker Compose - Default File: DSE controller behind the Ingress Controller
 # Requires Docker Compose 2.17 or later. For releases before 26.2 use compose.v2.yml.
 
